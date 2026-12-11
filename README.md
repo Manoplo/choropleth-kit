@@ -67,6 +67,7 @@ will see `172 region(s) have no data`); `diagnostics={false}` turns it off.
 | `choropleth-kit/styles.css`      | Base styles (everything uses `:where()` and `--cm-*` variables, easy to override).           |
 | `choropleth-kit/core`            | Pure functions with no React or DOM (scales, classification, camera, drill machine, `es`…).  |
 | `choropleth-kit/geo`             | Geodata: `world110m`, `isoNumericToAlpha2`, `worldFallbackPoints` (microstates as points).   |
+| `choropleth-kit/geo/world-50m`   | `world50m`: the detailed alternative to `world110m`, as its own module.                      |
 | `choropleth-kit/geo/admin1/<cc>` | The states, provinces… of one country (`…/admin1/us`), one module each, loaded on demand.    |
 
 `geo` weighs ≈ 40 KB gzip (it is data): if you bring your own geography (TopoJSON or GeoJSON, also
@@ -297,6 +298,28 @@ Northern Cyprus and Somaliland have no id and are painted as a non-interactive l
 
 The subdivisions in `choropleth-kit/geo/admin1/*` are Natural Earth admin-1 at 1:10m, also public domain.
 
+### More detail: the 1:50m world
+
+`world110m` is light but coarse. For smoother coasts and borders, import the 1:50m world instead: same shape
+(`countries` object, ISO alpha-2 ids), about 6 times heavier (≈ 228 KB gzip against 42 KB).
+
+```tsx
+// Outside the component: it is downloaded when the map first renders, not with your bundle.
+const world50m = () => import("choropleth-kit/geo/world-50m");
+
+<ChoroplethMap geography={world50m} objectName="countries" … />;
+```
+
+(`import { world50m } from "choropleth-kit/geo/world-50m"` also works, and puts it in your bundle.)
+
+- **Territories with their own ISO code are separate regions** in `world50m`: French Guiana (`GF`), Guadeloupe
+  (`GP`), Martinique (`MQ`), Réunion (`RE`), Mayotte (`YT`), Caribbean Netherlands (`BQ`), Svalbard (`SJ`) and
+  Tokelau (`TK`). Hovering or selecting France no longer highlights South America, and a row for `FR` colors
+  only the European part. Islands without a code (Canary Islands, Azores, Madeira, Hawaii…) stay with their country.
+- With `region`, a map of Spain, Portugal or Europe includes the Canary Islands, the Azores and Madeira, which
+  `world110m` does not draw.
+- It has far more shapes, so check zoom and pan on the slowest device you support.
+
 > ⚠️ **Disputed borders** (Western Sahara, Crimea, Kashmir…) follow Natural Earth's _de facto_ boundaries.
 > If you publish the map in a product, check that they are what you want to show. You can always pass your
 > own geography through the `geography` prop.
@@ -311,6 +334,7 @@ Measured with [`size-limit`](https://github.com/ai/size-limit) (gzip, minified; 
 | `ChoroplethMap` with all of `d3` included (without React) | ≈ 83 KB  |
 | `styles.css`                                              | ≈ 3 KB   |
 | `choropleth-kit/geo` (data)                               | ≈ 42 KB  |
+| `choropleth-kit/geo/world-50m` (data, optional)           | ≈ 228 KB |
 | One country's subdivisions, loaded on demand (the US)     | ≈ 47 KB  |
 | The heaviest one (Canada)                                 | ≈ 106 KB |
 

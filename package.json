@@ -55,6 +55,10 @@
       "types": "./dist/geo.d.ts",
       "import": "./dist/geo.js"
     },
+    "./geo/world-50m": {
+      "types": "./dist/geo/world-50m.d.ts",
+      "import": "./dist/geo/world-50m.js"
+    },
     "./geo/admin1/*": {
       "types": "./dist/admin1/*.d.ts",
       "import": "./dist/admin1/*.js"
@@ -70,6 +74,9 @@
       ],
       "geo/admin1/*": [
         "./dist/admin1/*.d.ts"
+      ],
+      "geo/world-50m": [
+        "./dist/geo/world-50m.d.ts"
       ]
     }
   },
