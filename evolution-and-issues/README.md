@@ -48,6 +48,7 @@ without an explicit request).
 | [FEAT-017](./features/FEAT-017-heatmap-canvas.md)          | `heatmap` on Canvas                                           | low      | proposed    |
 | [FEAT-018](./features/FEAT-018-clustering.md)              | Point clustering (`supercluster`)                             | low      | proposed    |
 | [FEAT-019](./features/FEAT-019-vanilla-api.md)             | Vanilla API (no React)                                        | low      | proposed    |
+| [FEAT-029](./features/FEAT-029-world-50m.md)               | Detailed world (1:50m) as an optional import                  | high     | in progress |
 | [FEAT-020](./features/FEAT-020-small-multiples.md)         | Small multiples                                               | low      | proposed    |
 | [FEAT-021](./features/FEAT-021-use-timeline.md)            | `useTimeline`                                                 | low      | proposed    |
 | [FEAT-022](./features/FEAT-022-regional-maps.md)           | Regional maps (`region="europe"`, country lists)              | high     | proposed    |

@@ -1,6 +1,7 @@
 import type { Feature, MultiPolygon } from "geojson";
 import { geoBounds } from "d3-geo";
 import { OVERSEAS_TERRITORIES, REGION_PRESETS, world110m } from "../geo";
+import { world50m } from "../geo/world-50m";
 import { toFeatureCollection } from "./geography";
 import type { LonLatBounds } from "./bounds";
 import { dropOverseas, regionRotation, resolveRegion, type OverseasTable } from "./region";
@@ -91,9 +92,17 @@ describe("dropOverseas (with the real table over world110m)", () => {
     expect(out?.properties).toBe(france.properties);
   });
 
-  it("every country in the table loses at least one polygon (no dead entries)", () => {
+  it("every country in the table loses at least one polygon in a bundled world (no dead entries)", () => {
+    const detailed = toFeatureCollection({ geography: world50m, objectName: "countries" }).features;
+
     for (const id of Object.keys(OVERSEAS_TERRITORIES)) {
-      expect([id, polygonCount(dropped(id)) < polygonCount(byId(id))]).toEqual([id, true]);
+      const trims = [world.features, detailed].some((features) => {
+        const country = features.find((f) => f.id === id);
+        return (
+          country !== undefined && dropOverseas([country], OVERSEAS_TERRITORIES)[0] !== country
+        );
+      });
+      expect([id, trims]).toEqual([id, true]);
     }
   });
 
