@@ -19,7 +19,7 @@ export default defineConfig([
   {
     // The bundled geodata keeps the notice its licenses ask for, at the top of the file.
     ...shared,
-    entry: { geo: "src/geo/index.ts" },
+    entry: { geo: "src/geo/index.ts", "geo/world-50m": "src/geo/world-50m.ts" },
     banner: {
       js: [
         "/*!",

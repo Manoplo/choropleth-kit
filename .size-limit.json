@@ -49,6 +49,12 @@
     "limit": "60 KB"
   },
   {
+    "name": "geo/world-50m (optional data, outside the JS budget)",
+    "path": "dist/geo/world-50m.js",
+    "gzip": true,
+    "limit": "260 KB"
+  },
+  {
     "name": "geo/admin1: United States (loaded on demand, outside the JS budget)",
     "path": "dist/admin1/us.js",
     "gzip": true,

@@ -1,5 +1,6 @@
 import { toFeatureCollection } from "../core";
 import { isoNumericToAlpha2, REGION_PRESETS, world110m, worldFallbackPoints } from ".";
+import { world50m } from "./world-50m";
 
 const world = toFeatureCollection({ geography: world110m, objectName: "countries" });
 const ids = world.features.flatMap((f) => (f.id === undefined ? [] : [String(f.id)]));
@@ -69,7 +70,12 @@ describe("worldFallbackPoints", () => {
 });
 
 describe("REGION_PRESETS", () => {
-  const known = new Set([...ids, ...Object.keys(worldFallbackPoints)]);
+  const detailed = toFeatureCollection({ geography: world50m, objectName: "countries" });
+  const known = new Set([
+    ...ids,
+    ...detailed.features.map((f) => String(f.id)),
+    ...Object.keys(worldFallbackPoints),
+  ]);
   const CONTINENTS = [
     "africa",
     "asia",

@@ -1,11 +1,12 @@
 // Region presets for the `region` prop: plain lists of ISO 3166-1 alpha-2 ids.
 //
-// Every id must exist in `world110m` or in `worldFallbackPoints` (a test guards against typos).
+// Every id must exist in `world110m`, `world50m` or `worldFallbackPoints` (a test guards against typos).
 // Membership follows the UN geoscheme (M49), with these deliberate choices:
 //  - Russia belongs to NO preset: it spans two continents and its main body is all of Siberia, which makes
 //    any map that contains it unusable. Ask for it explicitly: `region="RU"`.
 //  - Turkey, Cyprus, the Caucasus and Kazakhstan are Asia; Egypt is Africa; Greenland is North America.
-//  - Antarctica and the French Southern Lands belong to no preset.
+//  - Antarctica and the French Southern Lands belong to no preset, and neither do other remote
+//    uninhabited territories (Heard, South Georgia, British Indian Ocean) or Svalbard (it would dominate Europe).
 
 // One space-separated string per list: it keeps each preset on a line or two, easy to read and to diff.
 const ids = (list: string): readonly string[] => list.split(" ");
@@ -16,10 +17,10 @@ const southernEurope = ids("AD AL BA ES GI GR HR IT ME MK MT PT RS SI SM VA XK")
 const easternEurope = ids("BG BY CZ HU MD PL RO SK UA");
 
 const northernAfrica = ids("DZ EG EH LY MA SD TN");
-const easternAfrica = ids("BI DJ ER ET KE KM MG MU MW MZ RW SC SO SS TZ UG ZM ZW");
+const easternAfrica = ids("BI DJ ER ET KE KM MG MU MW MZ RE RW SC SO SS TZ UG YT ZM ZW");
 const middleAfrica = ids("AO CD CF CG CM GA GQ ST TD");
 const southernAfrica = ids("BW LS NA SZ ZA");
-const westernAfrica = ids("BF BJ CI CV GH GM GN GW LR ML MR NE NG SL SN TG");
+const westernAfrica = ids("BF BJ CI CV GH GM GN GW LR ML MR NE NG SH SL SN TG");
 
 const centralAsia = ids("KG KZ TJ TM UZ");
 const easternAsia = ids("CN HK JP KP KR MN MO TW");
@@ -28,15 +29,17 @@ const southernAsia = ids("AF BD BT IN IR LK MV NP PK");
 const westernAsia = ids("AE AM AZ BH CY GE IL IQ JO KW LB OM PS QA SA SY TR YE");
 
 // The UN calls this subregion "Northern America"; `usAndCanada` avoids confusing it with `northAmerica`.
-const usAndCanada = ids("BM CA GL US");
+const usAndCanada = ids("BM CA GL PM US");
 const centralAmerica = ids("BZ CR GT HN MX NI PA SV");
-const caribbean = ids("AG AW BB BS CU CW DM DO GD HT JM KN KY LC PR TT VC");
-const southAmerica = ids("AR BO BR CL CO EC FK GY PE PY SR UY VE");
+const caribbean = ids(
+  "AG AI AW BB BL BQ BS CU CW DM DO GD GP HT JM KN KY LC MF MQ MS PR SX TC TT VC VG VI",
+);
+const southAmerica = ids("AR BO BR CL CO EC FK GF GY PE PY SR UY VE");
 
-const australiaAndNewZealand = ids("AU NZ");
+const australiaAndNewZealand = ids("AU NF NZ");
 const melanesia = ids("FJ NC PG SB VU");
-const micronesia = ids("FM GU KI MH NR PW");
-const polynesia = ids("PF TO TV WS");
+const micronesia = ids("FM GU KI MH MP NR PW");
+const polynesia = ids("AS CK NU PF PN TK TO TV WF WS");
 
 export const REGION_PRESETS = {
   // Continents: disjoint, each one is the union of its subregions.
