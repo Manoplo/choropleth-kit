@@ -5,6 +5,12 @@ description: What changed in each version of choropleth-kit, and what breaks whe
 
 The package is pre-1.0: check the version you install, and read the breaking notes before you upgrade a minor version. The full history, commit by commit, is on [GitHub](https://github.com/Manoplo/choropleth-kit).
 
+## 0.6.0 · 2026-12-11
+
+- **Detailed world** (`choropleth-kit/geo/world-50m`): a 1:50m alternative to `world110m` for smoother coasts and borders, about 228 KB gzip, paid only by whoever imports it. Load it on demand with `geography={() => import("choropleth-kit/geo/world-50m")}`.
+- In that world, territories with their own ISO code are separate regions (`GF`, `GP`, `MQ`, `RE`, `YT`, `BQ`, `SJ`, `TK`): selecting France does not highlight French Guiana, and a row for `FR` colors only the European part. The Canary Islands, the Azores and Madeira stay with their country.
+- The `region` presets include the new codes, and `region` now also leaves out Easter Island, Macquarie and the Prince Edward Islands.
+
 ## 0.5.0 · 2026-11-25
 
 - **Dot-matrix renderer** (`dots`): the map drawn as a lattice of dots (hex or square), each one colored like the region under its center. Regions stay as an invisible hit layer, so tooltip, selection, click and legend highlight keep working. Also `Choropleth.Dots` and `Choropleth.Regions hitOnly` for hand composition.
